@@ -2,7 +2,7 @@
   "name": "send21-agent-budget",
   "version": "0.1.0",
   "private": true,
-  "description": "budget-guard: give an AI agent a spending budget. The agent proposes send21 drafts, a human signs in their own wallet.",
+  "description": "budget-guard: give an AI agent a spending budget. The agent proposes send21 drafts, a human signs and sends it from their own wallet.",
   "license": "MIT",
   "type": "module",
   "engines": {

@@ -32,7 +32,7 @@ export function guardTools(guard: BudgetGuard) {
       title: "Propose a payment (a human signs it)",
       description:
         `Propose a payment to a named recipient. budget-guard checks the ${p.period}ly budget of ${guard.fmt(p.cap)} (max ${guard.fmt(p.perPaymentMax)} per payment), ` +
-        "the allowed recipients and coins, reserves the amount, and creates a send21 draft. A human reviews and signs it in their own wallet: " +
+        "the allowed recipients and coins, reserves the amount, and creates a send21 draft. A human reviews it, then signs and sends it from their own wallet: " +
         "you can never pay it yourself and you never get keys. Blocked proposals come back with a reason.",
       inputSchema: {
         type: "object",

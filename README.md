@@ -7,7 +7,7 @@
 <sub>A real `npm run demo` run in mock mode. No keys, no money.</sub>
 
 - 🛡️ **budget-guard** sits between the agent and send21's MCP server: per-period cap, per-payment max, allowed recipients and coins
-- ✍️ The agent can only *propose* a send21 draft; a human reviews and signs it in their own wallet
+- ✍️ The agent can only *propose* a send21 draft; a human reviews it, then signs and sends it from their own wallet
 - 💰 Spend counts only verified, matching `draft.confirmed` webhooks; pending proposals reserve budget
 
 ## Quickstart
@@ -82,13 +82,13 @@ sequenceDiagram
         S-->>G: draft (core, coreSha256)
         Note over G: draft core = what was proposed?<br/>coreSha256 holds?
         G-->>A: 📝 proposed, waiting for a human
-        H->>S: reviews the draft, signs in own wallet
+        H->>S: reviews the draft, signs and sends it from their own wallet
         S->>G: POST /webhooks/send21 draft.confirmed (signed V2)
         Note over G: verify HMAC + 300 s window, dedupe,<br/>draftId, amount and asset match<br/>→ reserved becomes spent
     end
 ```
 
-A **draft** is the send21 object for "pay someone else": the human is the sender and signs it in their own wallet. Every proposal reserves its amount until the draft is confirmed (spent), expires, is cancelled or is declined by you (`POST /admin/proposals/<id>/decline`). A purchase is one `purchaseId`: a retry returns the same draft and never reserves twice; the send21 `idempotencyKey` is derived from it.
+A **draft** is the send21 object for "pay someone else": the human is the sender and signs and sends it from their own wallet. Every proposal reserves its amount until the draft is confirmed (spent), expires, is cancelled or is declined by you (`POST /admin/proposals/<id>/decline`). A purchase is one `purchaseId`: a retry returns the same draft and never reserves twice; the send21 `idempotencyKey` is derived from it.
 
 | Webhook | Proposal | Budget |
 | --- | --- | --- |
@@ -111,7 +111,7 @@ Lightning is not in the coin list: send21's MCP `create_draft` has no `paymentMe
 3. **The owner approves it**: signed in to send21, with a passkey or authenticator code. No API key, scope or agent can approve an address.
 4. `create_payment_request` (or here, `propose_payment` → `create_draft`) with approved addresses only. Any other address gets 422 `address_not_approved` and nothing is created.
 
-No key yet? The agent can call `create_account` (`POST /api/v1/accounts/agent-signup`) with the owner's email and gets a limited bootstrap key. Until the owner takes the account over from the emailed link, creating anything returns 403 `owner_not_confirmed`. The agent never approves addresses, spends or signs: a human signs every payment in their own wallet.
+No key yet? The agent can call `create_account` (`POST /api/v1/accounts/agent-signup`) with the owner's email and gets a limited bootstrap key. Until the owner takes the account over from the emailed link, creating anything returns 403 `owner_not_confirmed`. The agent never approves addresses, spends or signs: a human signs and sends every payment from their own wallet.
 
 ## Troubleshooting
 

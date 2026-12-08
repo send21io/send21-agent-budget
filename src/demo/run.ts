@@ -103,14 +103,14 @@ async function main() {
       ),
     );
     let yes = true;
-    if (rl) yes = !/^n/i.test(await ask(`${" ".repeat(12)}└ sign it in your wallet? [Y/n] `));
+    if (rl) yes = !/^n/i.test(await ask(`${" ".repeat(12)}└ sign and send it from your own wallet? [Y/n] `));
     if (!yes) {
       guard.decline(p.id);
       out(`${" ".repeat(12)}${c.gray("└")} 🙅 declined → budget released`);
       out(meter(guard.usage()));
       return;
     }
-    if (!rl) out(`${" ".repeat(12)}${c.gray("└")} ✍️  signs in their own wallet ${c.gray("(the agent never sees a key)")}`);
+    if (!rl) out(`${" ".repeat(12)}${c.gray("└")} ✍️  signs and sends it from their own wallet ${c.gray("(the agent never sees a key)")}`);
     await pause(700);
     await mock.pay(p.draftId!, "sign");
     if (!replayed) {

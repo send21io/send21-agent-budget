@@ -20,7 +20,7 @@ import snapshotJson from "./send21-mcp-snapshot.json" with { type: "json" };
 // (snapshot in send21-mcp-snapshot.json). The guard talks to it through the
 // same MCP client it uses for https://send21.io/mcp.
 //
-// mockWallet.pay() plays the human signing in their wallet: it sends the
+// mockWallet.pay() plays the human signing and sending it from their own wallet: it sends the
 // webhooks send21 would send, signed with X-Send21-Signature-V2.
 
 const snapshot = snapshotJson as unknown as {

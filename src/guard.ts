@@ -347,7 +347,7 @@ export interface DraftEvent {
 const nextStep = (p: Proposal) =>
   p.status === "confirmed"
     ? "Already paid. Do not propose it again."
-    : `Waiting for a human to review and sign draft ${p.draftId} in their own wallet. You cannot pay it yourself. Check later with get_draft_status.`;
+    : `Waiting for a human to review draft ${p.draftId}, then sign and send it from their own wallet. You cannot pay it yourself. Check later with get_draft_status.`;
 
 /** A confirmed payment must be exactly this proposal: coin, network and amount. Empty = OK. */
 export function checkPayment(data: DraftEvent, p: Proposal, pol: Policy): string[] {
