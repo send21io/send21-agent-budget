@@ -1,5 +1,7 @@
 # send21 agent budget 🛡️
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-send21io-send21-agent-budget-7a3897fc/badge.svg)](https://www.tensorblock.co/mcp/servers/github-send21io-send21-agent-budget-7a3897fc)
+
 **Give an AI agent a spending budget, not your keys. The agent proposes, a human signs.** Built on [send21](https://send21.io), crypto pay links and API for people and AI agents.
 
 <img src="docs/terminal-demo.png" alt="npm run demo: budget bar, two proposals signed by a human, one blocked over budget, one unknown address blocked" width="820">
